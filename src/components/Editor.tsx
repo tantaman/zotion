@@ -1,11 +1,11 @@
 import React, {useRef} from 'react';
 import {Menu, Share, MoreHorizontal, Star} from 'lucide-react';
 import {MilkdownEditor} from './MilkdownEditor';
-import {DocId, User} from '../../zero/schema';
+import {DocId, Schema, User} from '../../zero/schema';
 import {useQuery, useZero} from '@rocicorp/zero/react';
 import {doc} from '../../zero/queries';
 import {useCachedProp} from '../hooks/cachedProp';
-import {updateDoc} from '../../zero/mutators';
+import {Mutators} from 'zero/mutators';
 
 interface EditorProps {
   documentId: DocId;
@@ -22,7 +22,7 @@ const Editor: React.FC<EditorProps> = ({
   sidebarOpen,
   user,
 }) => {
-  const zero = useZero();
+  const zero = useZero<Schema, Mutators>();
   const [document] = useQuery(doc(documentId));
 
   const [title, setTitle, titleDirty] = useCachedProp(
@@ -39,7 +39,7 @@ const Editor: React.FC<EditorProps> = ({
     }
 
     const handle = setTimeout(() => {
-      updateDoc(zero, {
+      zero.mutate.doc.update({
         id: documentId,
         title: newTitle,
       });

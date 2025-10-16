@@ -1,9 +1,15 @@
 import React, {useState} from 'react';
 import {FileText, Plus, Search, Settings, X} from 'lucide-react';
-import {DocId, Document, User as UserType, Workspace} from '../../zero/schema';
-import {createDoc} from '../../zero/mutators';
+import {
+  DocId,
+  Document,
+  Schema,
+  User as UserType,
+  Workspace,
+} from '../../zero/schema';
 import {useZero} from '@rocicorp/zero/react';
 import {nanoid} from 'nanoid';
+import {Mutators} from 'zero/mutators';
 
 interface SidebarProps {
   documents: Document[];
@@ -24,7 +30,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   currentUser,
   currentWorkspace,
 }) => {
-  const zero = useZero();
+  const zero = useZero<Schema, Mutators>();
   const [searchQuery, setSearchQuery] = useState('');
   const [expandedSections, setExpandedSections] = useState<Set<string>>(
     new Set(['documents']),
@@ -47,7 +53,7 @@ const Sidebar: React.FC<SidebarProps> = ({
   // CUT: it would be ideal to have local ephemeral state to draft the document into before
   // persisting.
   function createDocument() {
-    createDoc(zero, {
+    zero.mutate.doc.create({
       id: nanoid(),
       ownerId: currentUser.id,
       workspaceId: currentWorkspace.id,

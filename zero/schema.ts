@@ -1,4 +1,4 @@
-import {definePermissions, querify, Row} from '@rocicorp/zero';
+import {definePermissions, createBuilder, Row} from '@rocicorp/zero';
 import {schema, type Schema} from './schema.gen';
 export {schema, type Schema};
 
@@ -11,7 +11,7 @@ export const permissions = definePermissions<{}, Schema>(schema, () => {
   return {};
 });
 
-export const builder = querify(schema);
+export const builder = createBuilder(schema);
 
 export type Opaque<BaseType, BrandType = unknown> = BaseType & {
   readonly [Symbols.base]: BaseType;

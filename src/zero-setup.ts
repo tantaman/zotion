@@ -1,7 +1,7 @@
 import {Zero} from '@rocicorp/zero';
 import {Atom} from '../shared/atom';
 import {schema, Schema, UserId} from '../zero/schema';
-import * as mutators from '../zero/mutators';
+import {createMutators} from '../zero/mutators';
 
 import {getSession} from './auth/authClient';
 
@@ -28,6 +28,6 @@ authAtom.onChange(auth => {
     server: window.location.protocol + '//' + window.location.host,
     userID: auth?.id ?? 'anon',
     schema,
-    mutators,
+    mutators: createMutators(),
   });
 });

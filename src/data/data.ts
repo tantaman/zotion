@@ -1,4 +1,4 @@
-import { Document, User } from '../types';
+import {Document, User} from '../../zero/schema';
 
 export const users: User[] = [
   {
